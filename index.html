@@ -78,6 +78,24 @@
   .hero-cta-alt:hover,.hero-cta-alt:focus-visible{box-shadow:0 12px 28px rgba(31,158,143,.4)}
 
   /* ---------- intro ---------- */
+  /* ---- NEWS（新着情報）編集は下の NEWS 配列だけ ---- */
+  .news{padding-top:34px;padding-bottom:0}
+  .news-box{border:1px solid var(--line);background:var(--paper-2);border-radius:6px;padding:16px clamp(16px,4vw,30px) 6px}
+  .news-head{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+  .news-head .en{font-family:var(--latin);font-style:italic;font-size:.95rem;letter-spacing:.2em;color:var(--gold-deep)}
+  .news-head h2{font-family:var(--mincho);font-size:1rem;font-weight:500;color:var(--ink)}
+  .news-list{list-style:none}
+  .news-list li{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;padding:11px 0;border-top:1px solid var(--line)}
+  .news-date{font-family:var(--latin);font-size:1rem;letter-spacing:.08em;color:var(--gold-deep);min-width:6.4em}
+  .news-badge{font-family:var(--latin);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;padding:1px 9px;border:1px solid var(--gold);border-radius:20px;color:var(--gold-deep);background:var(--paper)}
+  .news-body{flex:1 1 280px;font-size:.92rem;color:var(--ink-soft)}
+  .news-body .nt{color:var(--ink)}
+  .news-body a{color:var(--gold-deep);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;white-space:nowrap}
+  .news-body a:hover{color:var(--bronze)}
+  .book-card{scroll-margin-top:96px}
+  .book-card.flash{animation:cardflash 2s ease-out}
+  @keyframes cardflash{0%,40%{box-shadow:0 0 0 3px var(--gold-light),0 10px 30px rgba(176,134,58,.35)}100%{box-shadow:none}}
+  @media (max-width:680px){.news{padding-top:24px}.news-list li{padding:10px 0}}
   .intro{padding:66px 24px 8px;text-align:center}
   .intro .eyebrow{font-family:var(--latin);font-style:italic;font-size:.95rem;letter-spacing:.2em;color:var(--gold-deep);margin-bottom:10px}
   .intro p{max-width:38em;margin:0 auto;color:var(--ink-soft);font-size:1rem}
@@ -340,6 +358,8 @@
     <div class="suggest" id="suggest"></div>
   </div>
 </section>
+
+<section class="news wrap" id="news" aria-label="新着情報"></section>
 
 <div class="intro wrap">
   <div class="eyebrow">What is niko trace</div>
@@ -739,7 +759,7 @@ function perRep(priceStr, reps){
   return "1回あたり 約" + Math.round(n/reps).toLocaleString("ja-JP") + "円";
 }
 function card(b){
-  return `<article class="book-card">
+  return `<article class="book-card" id="${bookId(b.en)}">
     ${slider(b)}
     <span class="tag">${b.tag}</span>
     <h3 class="book-title">${b.ja}</h3>
@@ -772,6 +792,32 @@ main.innerHTML = SERIES.map(s=>`
     <hr class="trace-rule">
     <div class="book-grid">${s.books.map(card).join("")}</div>
   </section>`).join("");
+
+/* ============================================================
+   新着情報：編集はここだけ（新しいものを上に足し、古いものは消す）
+   ・date …… 表示日付
+   ・text …… 説明文（先頭の「:」まで）
+   ・items … [表示名, 本カードの検索キー(=カード見出しen)] のリスト。クリックでそのカードへ移動
+   ============================================================ */
+const NEWS = [{"date": "2026.12.07", "text": "ヤントラ3点を追加しました：", "items": [["ブヴァネーシュヴァリー・ヤントラ", "Bhuvaneshvari Yantra"], ["オーム・ヤントラ", "Aum Yantra"], ["シュリー・ラーム・ヤントラ", "Sri Ram Yantra"]]}, {"date": "2026.12.07", "text": "ゴエティア3点を追加しました：", "items": [["アモン", "Amon"], ["シトリ", "Sitri"], ["アンドロマリウス", "Andromalius"]]}];
+function bookId(t){ return "b-"+String(t).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""); }
+(function(){
+  var box=document.getElementById("news"); if(!box||!NEWS.length) return;
+  box.innerHTML='<div class="news-box"><div class="news-head"><span class="en">What\'s New</span><h2>新着情報</h2></div><ul class="news-list">'+
+    NEWS.map(function(n){return '<li><span class="news-date">'+n.date+'</span><span class="news-badge">New</span><span class="news-body"><span class="nt">'+n.text+'</span> '+
+      n.items.map(function(it){return '<a href="#'+bookId(it[1])+'" class="news-link">'+it[0]+'</a>';}).join(' / ')+'</span></li>';}).join("")+'</ul></div>';
+  box.addEventListener("click",function(e){
+    var a=e.target.closest&&e.target.closest("a.news-link"); if(!a) return;
+    e.preventDefault();
+    var fc=document.getElementById("finder-clear"); if(fc&&!fc.hidden) fc.click();
+    var id=a.getAttribute("href").slice(1);
+    setTimeout(function(){
+      var el=document.getElementById(id); if(!el) return;
+      el.scrollIntoView({behavior:"smooth",block:"start"});
+      el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
+    },60);
+  });
+})();
 
 /* ============================================================
    MATOI（タトゥーシール / BASE）編集はここだけ：

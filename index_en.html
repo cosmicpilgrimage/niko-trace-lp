@@ -78,6 +78,24 @@
   .hero-cta-alt:hover,.hero-cta-alt:focus-visible{box-shadow:0 12px 28px rgba(31,158,143,.4)}
 
   /* ---------- intro ---------- */
+  /* ---- NEWS（新着情報）編集は下の NEWS 配列だけ ---- */
+  .news{padding-top:34px;padding-bottom:0}
+  .news-box{border:1px solid var(--line);background:var(--paper-2);border-radius:6px;padding:16px clamp(16px,4vw,30px) 6px}
+  .news-head{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+  .news-head .en{font-family:var(--latin);font-style:italic;font-size:.95rem;letter-spacing:.2em;color:var(--gold-deep)}
+  .news-head h2{font-family:var(--mincho);font-size:1rem;font-weight:500;color:var(--ink)}
+  .news-list{list-style:none}
+  .news-list li{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;padding:11px 0;border-top:1px solid var(--line)}
+  .news-date{font-family:var(--latin);font-size:1rem;letter-spacing:.08em;color:var(--gold-deep);min-width:6.4em}
+  .news-badge{font-family:var(--latin);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;padding:1px 9px;border:1px solid var(--gold);border-radius:20px;color:var(--gold-deep);background:var(--paper)}
+  .news-body{flex:1 1 280px;font-size:.92rem;color:var(--ink-soft)}
+  .news-body .nt{color:var(--ink)}
+  .news-body a{color:var(--gold-deep);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;white-space:nowrap}
+  .news-body a:hover{color:var(--bronze)}
+  .book-card{scroll-margin-top:96px}
+  .book-card.flash{animation:cardflash 2s ease-out}
+  @keyframes cardflash{0%,40%{box-shadow:0 0 0 3px var(--gold-light),0 10px 30px rgba(176,134,58,.35)}100%{box-shadow:none}}
+  @media (max-width:680px){.news{padding-top:24px}.news-list li{padding:10px 0}}
   .intro{padding:66px 24px 8px;text-align:center}
   .intro .eyebrow{font-family:var(--latin);font-style:italic;font-size:.95rem;letter-spacing:.2em;color:var(--gold-deep);margin-bottom:10px}
   .intro p{max-width:38em;margin:0 auto;color:var(--ink-soft);font-size:1rem}
@@ -310,7 +328,7 @@
     <label for="navtoggle" class="nav-btn" aria-label="Menu"><span></span><span></span><span></span></label>
     <nav class="nav">
       <a href="#catalog">Books</a>
-      <div class="nav-dd"><a href="#finder">Categories</a><div class="dd-panel"><a href="#goetia">Goetia Sigils</a><a href="#angels">Angelic Sigils</a><a href="#geometry">Sacred Geometry</a><a href="#scripts">Sacred & Ancient Scripts</a></div></div>
+      <div class="nav-dd"><a href="#finder">Categories</a><div class="dd-panel"><a href="#geometry">Sacred Geometry</a><a href="#goetia">Goetia Sigils</a><a href="#angels">Angelic Sigils</a><a href="#scripts">Sacred & Ancient Scripts</a></div></div>
       <a href="#about">What is tracing</a>
       <a href="#tsukihi">Ceremony</a>
       <a href="https://nikotrace.substack.com" target="_blank" rel="noopener">Substack</a>
@@ -336,6 +354,8 @@
     <div class="suggest" id="suggest"></div>
   </div>
 </section>
+
+<section class="news wrap" id="news" aria-label="New releases"></section>
 
 <div class="intro wrap">
   <div class="eyebrow">What is niko trace</div>
@@ -422,6 +442,76 @@
    ・price …… 税込表示
    ============================================================ */
 const SERIES = [
+  {
+    slug:"geometry", label:"Sacred Geometry", en:"balance · by hand",
+    note:"Balanced geometric forms, drawn without compass or ruler.",
+    books:[
+      { ja:"Sri Yantra", en:"for Abundance & Beauty", tag:"Pen", imgs:["en_05_sri_yantra_0.jpg","en_05_sri_yantra_1.jpg","en_05_sri_yantra_2.jpg"],
+        blurb:"The classic sacred-geometry yantra; trace its interlocking triangles and lotus petals with a fine pen.",
+        v30:{price:"$14.99", jp:"", com:"https://www.amazon.com/dp/B0H3Z4QS7Q", lulu:"https://www.lulu.com/shop/niko/sri-yantra-30-pen-tracing-sheets-for-abundance-prosperity-beauty/paperback/product-84d2r2e.html"},
+        v100:{price:"$19.99", jp:"", com:"https://www.amazon.com/dp/B0H3Z55JSD", lulu:"https://www.lulu.com/shop/niko/sri-yantra-100-pen-tracing-sheets-for-abundance-prosperity-beauty/paperback/product-v87pjr8.html"} },
+      { ja:"Ganesha Yantra", en:"Remove Obstacles · New Beginnings", tag:"Pen", imgs:["en_25_ganesha_yantra_0.jpg","en_25_ganesha_yantra_1.jpg","en_25_ganesha_yantra_2.jpg"],
+        blurb:"A yantra of Ganesha, the elephant-headed deity said to remove obstacles and open the way for new beginnings; trace its star, lotus petals and gates with a pen.",
+        v30:{price:"$14.99", jp:"", com:"https://www.amazon.com/dp/B0H7PBQHDP", lulu:"https://www.lulu.com/shop/niko/ganesha-yantra/paperback/product-2mn46m4.html"},
+        v100:{price:"$19.99", jp:"", com:"https://www.amazon.com/dp/B0H7P9SRDL", lulu:"https://www.lulu.com/shop/niko/ganesha-yantra/paperback/product-zmn7p8k.html"} },
+      { ja:"Baglamukhi Yantra", en:"Stillness \u00b7 Protection", tag:"Pen", imgs:["en_36_baglamukhi_yantra_0.jpg","en_36_baglamukhi_yantra_1.jpg","en_36_baglamukhi_yantra_2.jpg"],
+        blurb:"A yantra of Baglamukhi, one of the ten Mahavidyas, said to still what hinders and offer protection; trace its star, three-layered lotus and gates with a pen.",
+        v30:{price:"$14.99", jp:"", com:"https://www.amazon.com/dp/B0HCKS2DJJ", lulu:"https://www.lulu.com/shop/niko/baglamukhi-yantra/paperback/product-gjz7624.html"},
+        v100:{price:"$19.99", jp:"", com:"https://www.amazon.com/dp/B0HCKPWSQM", lulu:"https://www.lulu.com/shop/niko/baglamukhi-yantra/paperback/product-yve2wym.html"} },
+      { ja:"MahaKali Yantra", en:"Time \u00b7 Transformation", tag:"Pen", imgs:["en_37_mahakali_yantra_0.jpg","en_37_mahakali_yantra_1.jpg","en_37_mahakali_yantra_2.jpg"],
+        blurb:"A yantra of MahaKali, one of the ten Mahavidyas, said to release fear and carry you toward transformation; trace its nested triangles, lotus and gates with a pen.",
+        v30:{price:"$14.99", jp:"", com:"https://www.amazon.com/dp/B0HCKZDLB8", lulu:"https://www.lulu.com/shop/niko/mahakali-yantra/paperback/product-7kzprjj.html"},
+        v100:{price:"$19.99", jp:"", com:"https://www.amazon.com/dp/B0HCL2RNBV", lulu:"https://www.lulu.com/shop/niko/mahakali-yantra/paperback/product-yve2we4.html"} },
+      { ja:"Tara Yantra", en:"Guidance \u00b7 Compassion", tag:"Pen", imgs:["en_38_tara_yantra_0.jpg","en_38_tara_yantra_1.jpg","en_38_tara_yantra_2.jpg"],
+        blurb:"A yantra of Tara, one of the ten Mahavidyas, said to calm confusion and guide you toward the path ahead; trace its triangle, lotus and gates with a pen.",
+        v30:{price:"$14.99", jp:"", com:"https://www.amazon.com/dp/B0HCL34BV2", lulu:"https://www.lulu.com/shop/niko/tara-yantra/paperback/product-65kpg8p.html"},
+        v100:{price:"$19.99", jp:"", com:"https://www.amazon.com/dp/B0HCKNHR8N", lulu:"https://www.lulu.com/shop/niko/tara-yantra/paperback/product-zmng6jp.html"} },
+      { ja:"Kamalatmika Yantra", en:"Wealth \u00b7 Inner Beauty", tag:"Pen", imgs:["en_47_kamalatmika_yantra_0.jpg","en_47_kamalatmika_yantra_1.jpg","en_47_kamalatmika_yantra_2.jpg"],
+        blurb:"A yantra of Kamalatmika (Devi Kamala), one of the ten Mahavidyas, said to guide you toward wealth, prosperity and inner beauty; trace its interlocking triangles, lotus petals and gates with a pen.",
+        v30:{price:"$14.99", jp:"https://www.amazon.co.jp/dp/B0HJN343FC", com:"https://www.amazon.com/dp/B0HH92RCQ3", lulu:""},
+        v100:{price:"$19.99", jp:"https://www.amazon.co.jp/dp/B0HJN3NBND", com:"https://www.amazon.com/dp/B0HH96MQHD", lulu:""} },
+      { ja:"Matangi Yantra", en:"Expression \u00b7 Creativity", tag:"Pen", imgs:["en_48_matangi_yantra_0.jpg","en_48_matangi_yantra_1.jpg","en_48_matangi_yantra_2.jpg"],
+        blurb:"A yantra of Matangi, one of the ten Mahavidyas, said to let dormant expression and creativity bloom, one by one; trace its interlocking triangles, lotus petals and gates with a pen.",
+        v30:{price:"$14.99", jp:"https://www.amazon.co.jp/dp/B0HJN6L8J5", com:"https://www.amazon.com/dp/B0HH96MCC9", lulu:""},
+        v100:{price:"$19.99", jp:"https://www.amazon.co.jp/dp/B0HJN2S7GT", com:"https://www.amazon.com/dp/B0HH9913LR", lulu:""} },
+      { ja:"Tripura Bhairavi Yantra", en:"Protection \u00b7 Inner Strength", tag:"Pen", imgs:["en_49_tripura_bhairavi_yantra_0.jpg","en_49_tripura_bhairavi_yantra_1.jpg","en_49_tripura_bhairavi_yantra_2.jpg"],
+        blurb:"A yantra of Tripura Bhairavi, one of the ten Mahavidyas, said to protect you from anxiety and negative energy and guide you toward inner strength; trace its nested triangle, lotus petals and gates with a pen.",
+        v30:{price:"$14.99", jp:"https://www.amazon.co.jp/dp/B0HJN9PTRN", com:"https://www.amazon.com/dp/B0HH8W5BXN", lulu:""},
+        v100:{price:"$19.99", jp:"https://www.amazon.co.jp/dp/B0HJNH1XK1", com:"https://www.amazon.com/dp/B0HH8ZPYQG", lulu:""} },
+      { ja:"Bhuvaneshvari Yantra", en:"Embrace \u00b7 Stability", tag:"Pen", imgs:["en_60_bhuvaneshvari_yantra_0.jpg","en_60_bhuvaneshvari_yantra_1.jpg","en_60_bhuvaneshvari_yantra_2.jpg"],
+        blurb:"A yantra of Bhuvaneshvari, one of the ten Mahavidyas, said to gently enfold hardship and conflict and guide you toward inner stability; trace its hexagram, two rings of lotus petals and gates with a pen.",
+        v30:{price:"$14.99", jp:"", com:"https://www.amazon.com/dp/B0HT9VQBW4", lulu:""},
+        v100:{price:"$19.99", jp:"", com:"https://www.amazon.com/dp/B0HT9R988B", lulu:""} },
+      { ja:"Aum Yantra", en:"Stillness \u00b7 Focus", tag:"Pen", imgs:["en_59_aum_yantra_0.jpg","en_59_aum_yantra_1.jpg","en_59_aum_yantra_2.jpg"],
+        blurb:"A yantra of Aum, the primordial sacred sound, said to quiet stray thoughts and lead you toward a clear stillness; trace its Aum symbol, triangle, lotus petals and gates with a pen.",
+        v30:{price:"$14.99", jp:"", com:"https://www.amazon.com/dp/B0HSLSNTGF", lulu:""},
+        v100:{price:"$19.99", jp:"", com:"https://www.amazon.com/dp/B0HSLVJX5M", lulu:""} },
+      { ja:"Sephirothic Tree", en:"Return to Center · Find Inspiration", tag:"Pen", imgs:["en_52_sephirothic_tree_0.jpg","en_52_sephirothic_tree_1.jpg","en_52_sephirothic_tree_2.jpg"],
+        blurb:"A sacred diagram from Kabbalah, the Jewish mystical tradition, said to map the very structure of creation; trace its ten spheres and twenty-two paths with a pen to return to your center and find inspiration.",
+        v30:{price:"$14.99", jp:"", com:"https://www.amazon.com/dp/B0HJN9N5G7", lulu:""},
+        v100:{price:"$19.99", jp:"", com:"https://www.amazon.com/dp/B0HJN6MQQ6", lulu:""} },
+      { ja:"Merkaba Star", en:"Balance of Soul & Body", tag:"Pen", imgs:["en_22_merkaba_star_0.jpg","en_22_merkaba_star_1.jpg","en_22_merkaba_star_2.jpg"],
+        blurb:"A three-dimensional star of two interlocking tetrahedra; trace its form with a pen as a daily practice of balance.",
+        v30:{price:"$14.99", jp:"", com:"https://www.amazon.com/dp/B0H6TB5WYR", lulu:"https://www.lulu.com/shop/niko/merkaba-star/paperback/product-65kqpzj.html"},
+        v100:{price:"$19.99", jp:"", com:"https://www.amazon.com/dp/B0H6TSS935", lulu:"https://www.lulu.com/shop/niko/merkaba-star/paperback/product-m2e488n.html"} },
+      { ja:"Metatron's Cube", en:"Order & Protection", tag:"Pen", imgs:["en_23_metatron_s_cube_0.jpg","en_23_metatron_s_cube_1.jpg","en_23_metatron_s_cube_2.jpg"],
+        blurb:"A sacred figure said to hold the five Platonic solids; trace its intricate geometry with a pen.",
+        v30:{price:"$14.99", jp:"", com:"https://www.amazon.com/dp/B0H6T74W3X", lulu:"https://www.lulu.com/shop/niko/metatrons-cube/paperback/product-nvnq42v.html"},
+        v100:{price:"$19.99", jp:"", com:"https://www.amazon.com/dp/B0H6T929BH", lulu:"https://www.lulu.com/shop/niko/metatrons-cube/paperback/product-rmkgy57.html"} },
+      { ja:"Lotus Mandala", en:"Purify · Renew · Bloom", tag:"Pen", imgs:["en_06_lotus_mandala_0.jpg","en_06_lotus_mandala_1.jpg","en_06_lotus_mandala_2.jpg"],
+        blurb:"A lotus-flower mandala; trace from the central seed outward, one stroke at a time, with a pen.",
+        v30:{price:"$14.99", jp:"", com:"https://www.amazon.com/dp/B0H6FWNHJC", lulu:"https://www.lulu.com/shop/niko/lotus-mandala/paperback/product-nvngzpm.html"},
+        v100:{price:"$19.99", jp:"", com:"https://www.amazon.com/dp/B0H67QHJZN", lulu:"https://www.lulu.com/shop/niko/lotus-mandala/paperback/product-rmk8zdz.html"} },
+      { ja:"The Sigillum Dei Aemeth", en:"Seal of God\u2019s Truth", tag:"Pen", imgs:["en_35_sigillum_dei_aemeth_0.jpg","en_35_sigillum_dei_aemeth_1.jpg","en_35_sigillum_dei_aemeth_2.jpg"],
+        blurb:"The Seal of God\u2019s Truth from John Dee\u2019s angelic magic; trace its rings, pentagram, and heptagon of sacred names with a pen.",
+        v30:{price:"$14.99", jp:"", com:"https://www.amazon.com/dp/B0HBM1XG21", lulu:"https://www.lulu.com/shop/niko/the-sigillum-dei-aemeth-sacred-seal-tracing-sheet-trace-30/paperback/product-454e5mm.html"},
+        v100:{price:"$19.99", jp:"", com:"https://www.amazon.com/dp/B0HBM92SGD", lulu:"https://www.lulu.com/shop/niko/the-sigillum-dei-aemeth-sacred-seal-tracing-sheet-trace-100/paperback/product-e7q27re.html"} },
+      { ja:"The Hexagram of Solomon", en:"Protection \u00b7 Harmony", tag:"Pen", imgs:["en_57_hexagram_of_solomon_0.jpg","en_57_hexagram_of_solomon_1.jpg","en_57_hexagram_of_solomon_2.jpg"],
+        blurb:"A protective seal said to originate with King Solomon, long valued in Western magic and Kabbalah; trace its interlocking triangles and ring of symbols with a pen to invite protection and harmony.",
+        v30:{price:"$14.99", jp:"", com:"https://www.amazon.com/dp/B0HPDX73T8", lulu:""},
+        v100:{price:"$19.99", jp:"", com:"https://www.amazon.com/dp/B0HPF2HRKW", lulu:""} },
+    ]
+  },
   {
     slug:"goetia", label:"Goetia Sigils", en:"ceremonial seals",
     note:"Traditional seals from Western ceremonial magic.",
@@ -512,76 +602,6 @@ const SERIES = [
         blurb:"The Sigil of Uriel from the Grimoire of Armadel, said to attune you to his sharp, clear energy.",
         v30:{price:"$14.99", jp:"", com:"https://www.amazon.com/dp/B0HKGNCB5D", lulu:""},
         v100:{price:"$19.99", jp:"", com:"https://www.amazon.com/dp/B0HKGGN6N2", lulu:""} },
-    ]
-  },
-  {
-    slug:"geometry", label:"Sacred Geometry", en:"balance · by hand",
-    note:"Balanced geometric forms, drawn without compass or ruler.",
-    books:[
-      { ja:"Sri Yantra", en:"for Abundance & Beauty", tag:"Pen", imgs:["en_05_sri_yantra_0.jpg","en_05_sri_yantra_1.jpg","en_05_sri_yantra_2.jpg"],
-        blurb:"The classic sacred-geometry yantra; trace its interlocking triangles and lotus petals with a fine pen.",
-        v30:{price:"$14.99", jp:"", com:"https://www.amazon.com/dp/B0H3Z4QS7Q", lulu:"https://www.lulu.com/shop/niko/sri-yantra-30-pen-tracing-sheets-for-abundance-prosperity-beauty/paperback/product-84d2r2e.html"},
-        v100:{price:"$19.99", jp:"", com:"https://www.amazon.com/dp/B0H3Z55JSD", lulu:"https://www.lulu.com/shop/niko/sri-yantra-100-pen-tracing-sheets-for-abundance-prosperity-beauty/paperback/product-v87pjr8.html"} },
-      { ja:"Ganesha Yantra", en:"Remove Obstacles · New Beginnings", tag:"Pen", imgs:["en_25_ganesha_yantra_0.jpg","en_25_ganesha_yantra_1.jpg","en_25_ganesha_yantra_2.jpg"],
-        blurb:"A yantra of Ganesha, the elephant-headed deity said to remove obstacles and open the way for new beginnings; trace its star, lotus petals and gates with a pen.",
-        v30:{price:"$14.99", jp:"", com:"https://www.amazon.com/dp/B0H7PBQHDP", lulu:"https://www.lulu.com/shop/niko/ganesha-yantra/paperback/product-2mn46m4.html"},
-        v100:{price:"$19.99", jp:"", com:"https://www.amazon.com/dp/B0H7P9SRDL", lulu:"https://www.lulu.com/shop/niko/ganesha-yantra/paperback/product-zmn7p8k.html"} },
-      { ja:"Baglamukhi Yantra", en:"Stillness \u00b7 Protection", tag:"Pen", imgs:["en_36_baglamukhi_yantra_0.jpg","en_36_baglamukhi_yantra_1.jpg","en_36_baglamukhi_yantra_2.jpg"],
-        blurb:"A yantra of Baglamukhi, one of the ten Mahavidyas, said to still what hinders and offer protection; trace its star, three-layered lotus and gates with a pen.",
-        v30:{price:"$14.99", jp:"", com:"https://www.amazon.com/dp/B0HCKS2DJJ", lulu:"https://www.lulu.com/shop/niko/baglamukhi-yantra/paperback/product-gjz7624.html"},
-        v100:{price:"$19.99", jp:"", com:"https://www.amazon.com/dp/B0HCKPWSQM", lulu:"https://www.lulu.com/shop/niko/baglamukhi-yantra/paperback/product-yve2wym.html"} },
-      { ja:"MahaKali Yantra", en:"Time \u00b7 Transformation", tag:"Pen", imgs:["en_37_mahakali_yantra_0.jpg","en_37_mahakali_yantra_1.jpg","en_37_mahakali_yantra_2.jpg"],
-        blurb:"A yantra of MahaKali, one of the ten Mahavidyas, said to release fear and carry you toward transformation; trace its nested triangles, lotus and gates with a pen.",
-        v30:{price:"$14.99", jp:"", com:"https://www.amazon.com/dp/B0HCKZDLB8", lulu:"https://www.lulu.com/shop/niko/mahakali-yantra/paperback/product-7kzprjj.html"},
-        v100:{price:"$19.99", jp:"", com:"https://www.amazon.com/dp/B0HCL2RNBV", lulu:"https://www.lulu.com/shop/niko/mahakali-yantra/paperback/product-yve2we4.html"} },
-      { ja:"Tara Yantra", en:"Guidance \u00b7 Compassion", tag:"Pen", imgs:["en_38_tara_yantra_0.jpg","en_38_tara_yantra_1.jpg","en_38_tara_yantra_2.jpg"],
-        blurb:"A yantra of Tara, one of the ten Mahavidyas, said to calm confusion and guide you toward the path ahead; trace its triangle, lotus and gates with a pen.",
-        v30:{price:"$14.99", jp:"", com:"https://www.amazon.com/dp/B0HCL34BV2", lulu:"https://www.lulu.com/shop/niko/tara-yantra/paperback/product-65kpg8p.html"},
-        v100:{price:"$19.99", jp:"", com:"https://www.amazon.com/dp/B0HCKNHR8N", lulu:"https://www.lulu.com/shop/niko/tara-yantra/paperback/product-zmng6jp.html"} },
-      { ja:"Kamalatmika Yantra", en:"Wealth \u00b7 Inner Beauty", tag:"Pen", imgs:["en_47_kamalatmika_yantra_0.jpg","en_47_kamalatmika_yantra_1.jpg","en_47_kamalatmika_yantra_2.jpg"],
-        blurb:"A yantra of Kamalatmika (Devi Kamala), one of the ten Mahavidyas, said to guide you toward wealth, prosperity and inner beauty; trace its interlocking triangles, lotus petals and gates with a pen.",
-        v30:{price:"$14.99", jp:"https://www.amazon.co.jp/dp/B0HJN343FC", com:"https://www.amazon.com/dp/B0HH92RCQ3", lulu:""},
-        v100:{price:"$19.99", jp:"https://www.amazon.co.jp/dp/B0HJN3NBND", com:"https://www.amazon.com/dp/B0HH96MQHD", lulu:""} },
-      { ja:"Matangi Yantra", en:"Expression \u00b7 Creativity", tag:"Pen", imgs:["en_48_matangi_yantra_0.jpg","en_48_matangi_yantra_1.jpg","en_48_matangi_yantra_2.jpg"],
-        blurb:"A yantra of Matangi, one of the ten Mahavidyas, said to let dormant expression and creativity bloom, one by one; trace its interlocking triangles, lotus petals and gates with a pen.",
-        v30:{price:"$14.99", jp:"https://www.amazon.co.jp/dp/B0HJN6L8J5", com:"https://www.amazon.com/dp/B0HH96MCC9", lulu:""},
-        v100:{price:"$19.99", jp:"https://www.amazon.co.jp/dp/B0HJN2S7GT", com:"https://www.amazon.com/dp/B0HH9913LR", lulu:""} },
-      { ja:"Tripura Bhairavi Yantra", en:"Protection \u00b7 Inner Strength", tag:"Pen", imgs:["en_49_tripura_bhairavi_yantra_0.jpg","en_49_tripura_bhairavi_yantra_1.jpg","en_49_tripura_bhairavi_yantra_2.jpg"],
-        blurb:"A yantra of Tripura Bhairavi, one of the ten Mahavidyas, said to protect you from anxiety and negative energy and guide you toward inner strength; trace its nested triangle, lotus petals and gates with a pen.",
-        v30:{price:"$14.99", jp:"https://www.amazon.co.jp/dp/B0HJN9PTRN", com:"https://www.amazon.com/dp/B0HH8W5BXN", lulu:""},
-        v100:{price:"$19.99", jp:"https://www.amazon.co.jp/dp/B0HJNH1XK1", com:"https://www.amazon.com/dp/B0HH8ZPYQG", lulu:""} },
-      { ja:"Bhuvaneshvari Yantra", en:"Embrace \u00b7 Stability", tag:"Pen", imgs:["en_60_bhuvaneshvari_yantra_0.jpg","en_60_bhuvaneshvari_yantra_1.jpg","en_60_bhuvaneshvari_yantra_2.jpg"],
-        blurb:"A yantra of Bhuvaneshvari, one of the ten Mahavidyas, said to gently enfold hardship and conflict and guide you toward inner stability; trace its hexagram, two rings of lotus petals and gates with a pen.",
-        v30:{price:"$14.99", jp:"", com:"https://www.amazon.com/dp/B0HT9VQBW4", lulu:""},
-        v100:{price:"$19.99", jp:"", com:"https://www.amazon.com/dp/B0HT9R988B", lulu:""} },
-      { ja:"Aum Yantra", en:"Stillness \u00b7 Focus", tag:"Pen", imgs:["en_59_aum_yantra_0.jpg","en_59_aum_yantra_1.jpg","en_59_aum_yantra_2.jpg"],
-        blurb:"A yantra of Aum, the primordial sacred sound, said to quiet stray thoughts and lead you toward a clear stillness; trace its Aum symbol, triangle, lotus petals and gates with a pen.",
-        v30:{price:"$14.99", jp:"", com:"https://www.amazon.com/dp/B0HSLSNTGF", lulu:""},
-        v100:{price:"$19.99", jp:"", com:"https://www.amazon.com/dp/B0HSLVJX5M", lulu:""} },
-      { ja:"Sephirothic Tree", en:"Return to Center · Find Inspiration", tag:"Pen", imgs:["en_52_sephirothic_tree_0.jpg","en_52_sephirothic_tree_1.jpg","en_52_sephirothic_tree_2.jpg"],
-        blurb:"A sacred diagram from Kabbalah, the Jewish mystical tradition, said to map the very structure of creation; trace its ten spheres and twenty-two paths with a pen to return to your center and find inspiration.",
-        v30:{price:"$14.99", jp:"", com:"https://www.amazon.com/dp/B0HJN9N5G7", lulu:""},
-        v100:{price:"$19.99", jp:"", com:"https://www.amazon.com/dp/B0HJN6MQQ6", lulu:""} },
-      { ja:"Merkaba Star", en:"Balance of Soul & Body", tag:"Pen", imgs:["en_22_merkaba_star_0.jpg","en_22_merkaba_star_1.jpg","en_22_merkaba_star_2.jpg"],
-        blurb:"A three-dimensional star of two interlocking tetrahedra; trace its form with a pen as a daily practice of balance.",
-        v30:{price:"$14.99", jp:"", com:"https://www.amazon.com/dp/B0H6TB5WYR", lulu:"https://www.lulu.com/shop/niko/merkaba-star/paperback/product-65kqpzj.html"},
-        v100:{price:"$19.99", jp:"", com:"https://www.amazon.com/dp/B0H6TSS935", lulu:"https://www.lulu.com/shop/niko/merkaba-star/paperback/product-m2e488n.html"} },
-      { ja:"Metatron's Cube", en:"Order & Protection", tag:"Pen", imgs:["en_23_metatron_s_cube_0.jpg","en_23_metatron_s_cube_1.jpg","en_23_metatron_s_cube_2.jpg"],
-        blurb:"A sacred figure said to hold the five Platonic solids; trace its intricate geometry with a pen.",
-        v30:{price:"$14.99", jp:"", com:"https://www.amazon.com/dp/B0H6T74W3X", lulu:"https://www.lulu.com/shop/niko/metatrons-cube/paperback/product-nvnq42v.html"},
-        v100:{price:"$19.99", jp:"", com:"https://www.amazon.com/dp/B0H6T929BH", lulu:"https://www.lulu.com/shop/niko/metatrons-cube/paperback/product-rmkgy57.html"} },
-      { ja:"Lotus Mandala", en:"Purify · Renew · Bloom", tag:"Pen", imgs:["en_06_lotus_mandala_0.jpg","en_06_lotus_mandala_1.jpg","en_06_lotus_mandala_2.jpg"],
-        blurb:"A lotus-flower mandala; trace from the central seed outward, one stroke at a time, with a pen.",
-        v30:{price:"$14.99", jp:"", com:"https://www.amazon.com/dp/B0H6FWNHJC", lulu:"https://www.lulu.com/shop/niko/lotus-mandala/paperback/product-nvngzpm.html"},
-        v100:{price:"$19.99", jp:"", com:"https://www.amazon.com/dp/B0H67QHJZN", lulu:"https://www.lulu.com/shop/niko/lotus-mandala/paperback/product-rmk8zdz.html"} },
-      { ja:"The Sigillum Dei Aemeth", en:"Seal of God\u2019s Truth", tag:"Pen", imgs:["en_35_sigillum_dei_aemeth_0.jpg","en_35_sigillum_dei_aemeth_1.jpg","en_35_sigillum_dei_aemeth_2.jpg"],
-        blurb:"The Seal of God\u2019s Truth from John Dee\u2019s angelic magic; trace its rings, pentagram, and heptagon of sacred names with a pen.",
-        v30:{price:"$14.99", jp:"", com:"https://www.amazon.com/dp/B0HBM1XG21", lulu:"https://www.lulu.com/shop/niko/the-sigillum-dei-aemeth-sacred-seal-tracing-sheet-trace-30/paperback/product-454e5mm.html"},
-        v100:{price:"$19.99", jp:"", com:"https://www.amazon.com/dp/B0HBM92SGD", lulu:"https://www.lulu.com/shop/niko/the-sigillum-dei-aemeth-sacred-seal-tracing-sheet-trace-100/paperback/product-e7q27re.html"} },
-      { ja:"The Hexagram of Solomon", en:"Protection \u00b7 Harmony", tag:"Pen", imgs:["en_57_hexagram_of_solomon_0.jpg","en_57_hexagram_of_solomon_1.jpg","en_57_hexagram_of_solomon_2.jpg"],
-        blurb:"A protective seal said to originate with King Solomon, long valued in Western magic and Kabbalah; trace its interlocking triangles and ring of symbols with a pen to invite protection and harmony.",
-        v30:{price:"$14.99", jp:"", com:"https://www.amazon.com/dp/B0HPDX73T8", lulu:""},
-        v100:{price:"$19.99", jp:"", com:"https://www.amazon.com/dp/B0HPF2HRKW", lulu:""} },
     ]
   },
   {
@@ -691,7 +711,7 @@ function perRep(priceStr, reps){
   return "\u2248 $" + (n/reps).toFixed(2) + " per use";
 }
 function card(b){
-  return `<article class="book-card">
+  return `<article class="book-card" id="${bookId(b.ja)}">
     ${slider(b)}
     <span class="tag">${b.tag}</span>
     <h3 class="book-title">${b.ja}</h3>
@@ -724,6 +744,32 @@ main.innerHTML = SERIES.map(s=>`
     <hr class="trace-rule">
     <div class="book-grid">${s.books.map(card).join("")}</div>
   </section>`).join("");
+
+/* ============================================================
+   新着情報：編集はここだけ（新しいものを上に足し、古いものは消す）
+   ・date …… 表示日付
+   ・text …… 説明文（先頭の「:」まで）
+   ・items … [表示名, 本カードの検索キー(=カード見出しja)] のリスト。クリックでそのカードへ移動
+   ============================================================ */
+const NEWS = [{"date": "2026.11.30", "text": "Two new yantra workbooks:", "items": [["Bhuvaneshvari Yantra", "Bhuvaneshvari Yantra"], ["Aum Yantra", "Aum Yantra"]]}];
+function bookId(t){ return "b-"+String(t).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""); }
+(function(){
+  var box=document.getElementById("news"); if(!box||!NEWS.length) return;
+  box.innerHTML='<div class="news-box"><div class="news-head"><span class="en">Latest</span><h2>New Releases</h2></div><ul class="news-list">'+
+    NEWS.map(function(n){return '<li><span class="news-date">'+n.date+'</span><span class="news-badge">New</span><span class="news-body"><span class="nt">'+n.text+'</span> '+
+      n.items.map(function(it){return '<a href="#'+bookId(it[1])+'" class="news-link">'+it[0]+'</a>';}).join(' / ')+'</span></li>';}).join("")+'</ul></div>';
+  box.addEventListener("click",function(e){
+    var a=e.target.closest&&e.target.closest("a.news-link"); if(!a) return;
+    e.preventDefault();
+    var fc=document.getElementById("finder-clear"); if(fc&&!fc.hidden) fc.click();
+    var id=a.getAttribute("href").slice(1);
+    setTimeout(function(){
+      var el=document.getElementById(id); if(!el) return;
+      el.scrollIntoView({behavior:"smooth",block:"start"});
+      el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
+    },60);
+  });
+})();
 
 const MATOI_SHOP = "https://niko-arts-shop.printify.me";
 const MATOI = [
