@@ -117,6 +117,8 @@
   /* ---------- slideshow ---------- */
   .slider{position:relative;margin-bottom:16px}
   .sframe{position:relative;aspect-ratio:3/4;border-radius:3px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(155deg,var(--paper),var(--paper-2))}
+  .matoi-card .sframe{aspect-ratio:1/1}
+  .matoi-card .slide img{object-fit:contain;background:var(--paper)}
   .slides{display:flex;height:100%;transition:transform .35s ease}
   .slide{min-width:100%;height:100%;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px}
   .slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -306,7 +308,16 @@
   .tsukihi-x .series-note{max-width:46em}
   .tsukihi-foot{max-width:640px;margin:30px auto 0;text-align:center}
 
-  /* ---------- 共通ボタン（焼納セレモニー等で使用） ---------- */
+  /* ---------- MATOI (tattoo seals / BASE) ---------- */
+  .matoi{padding:56px 0 8px}
+  .matoi .series-note{max-width:42em}
+  .matoi-thumb{position:relative;aspect-ratio:3/4;border-radius:3px;overflow:hidden;border:1px solid var(--line);margin-bottom:16px;background:linear-gradient(155deg,var(--paper),var(--paper-2));display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px}
+  .matoi-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .matoi-price{font-family:var(--mincho);font-weight:600;font-size:1.05rem;color:var(--ink);margin:4px 0 12px}
+  .matoi-price small{font-family:var(--gothic);font-weight:400;font-size:.74rem;color:var(--ink-soft);letter-spacing:.06em;margin-left:.4em}
+  .btn-base{background:linear-gradient(180deg,#3CB5A6,#1F9E8F);color:#FFFCF4;font-weight:700}
+  .btn-base:hover{box-shadow:0 6px 16px rgba(31,158,143,.32)}
+  .matoi-foot{max-width:560px;margin:34px auto 0;text-align:center}
   .matoi-shopbtn{display:inline-block;background:var(--sumi);color:var(--gold-bright);font-weight:700;font-size:.9rem;letter-spacing:.14em;padding:13px 40px;border-radius:2px;transition:transform .2s, box-shadow .2s}
   .matoi-shopbtn:hover,.matoi-shopbtn:focus-visible{transform:translateY(-2px);box-shadow:0 10px 26px rgba(30,26,18,.28)}
   .matoi-note{max-width:600px;margin:22px auto 0;text-align:center;font-size:.78rem;color:var(--ink-soft);line-height:1.9}
@@ -380,6 +391,18 @@
 
 <main id="catalog" class="wrap" style="padding-top:24px"></main>
 <div class="finder-foot wrap" id="finder-foot" hidden><button type="button" class="reset-big" id="finder-foot-btn">✕ すべての本を表示</button></div>
+
+<section class="series matoi wrap" id="matoi">
+  <div class="series-head"><span class="series-eyebrow">NIKO TRACE 纏 ／ MATOI</span><h2>タトゥーシール</h2></div>
+  <p class="series-note">なぞった文字や図形を、肌にまとう。神聖文字・神聖幾何学を一時的に楽しめる、転写式のタトゥーシールです。水で貼って数日たのしめます。</p>
+  <hr class="trace-rule">
+  <div class="book-grid" id="matoi-grid"></div>
+  <div class="matoi-foot">
+    <a class="matoi-shopbtn" id="matoi-shop" href="#" target="_blank" rel="noopener">BASEショップで見る ↗</a>
+    <p class="matoi-note">転写式の一時的なタトゥーシールです。肌に合わない場合はご使用をお控えください。感じ方には個人差があります。</p>
+  </div>
+</section>
+
 
 <section class="series tsukihi-x wrap" id="tsukihi">
   <div class="series-head"><span class="series-eyebrow">NIKO TSUKIHI ／ ニコ ツキヒ</span><h2>焼納セレモニー</h2></div>
@@ -795,6 +818,55 @@ function bookId(t){ return "b-"+String(t).toLowerCase().replace(/[^a-z0-9]+/g,"-
     },60);
   });
 })();
+
+/* ============================================================
+   MATOI（タトゥーシール / BASE）編集はここだけ：
+   ・SHOP …… BASEショップのトップURL（要確認）
+   ・img  …… 商品画像のパス（空 "" なら文字だけの仮表示）
+   ・url  …… 個別商品ページURL（空 "" ならSHOPトップへ）
+   ・price … 税込表示
+   ============================================================ */
+const MATOI_SHOP = "https://nikomatoi.base.shop";
+const MATOI = [
+  { ja:"マカバスター", en:"Merkaba Star", cat:"神聖幾何学", blurb:"光の幾何学を肌の上に。", price:"¥2,222", url:"https://nikomatoi.base.shop/items/148054468", imgs:["ja_27_merkaba_star_0.jpg","ja_27_merkaba_star_1.jpg"] },
+  { ja:"マカバスター（3サイズ）", en:"Merkaba Star (3 Sizes)", cat:"神聖幾何学", blurb:"光の幾何学を、30・40・48mmの3サイズ入りで。", price:"¥2,222", url:"https://nikomatoi.base.shop/items/147952371", imgs:["ja_merkaba2_0.jpg","ja_merkaba2_1.jpg"] },
+  { ja:"クラウネク", en:"Clauneck", cat:"魔術の護符", blurb:"富と幸運を招くとされる護符を。", price:"¥2,222", url:"https://nikomatoi.base.shop/items/148119108", imgs:["ja_18_clauneck_0.jpg","ja_18_clauneck_1.png"] },
+  { ja:"ザガン", en:"Zagan", cat:"魔術の護符", blurb:"変容と機知を象徴するとされる護符を。", price:"¥2,222", url:"https://nikomatoi.base.shop/items/148121190", imgs:["ja_19_zagan_0.jpg","ja_19_zagan_1.png"] },
+  { ja:"ブネ", en:"Bune", cat:"魔術の護符", blurb:"富と知恵を司るとされる護符を。", price:"¥2,222", url:"https://nikomatoi.base.shop/items/148115780", imgs:["ja_20_bune_0.jpg","ja_20_bune_1.png"] },
+  { ja:"メタトロンキューブ", en:"Metatron's Cube", cat:"神聖幾何学", blurb:"神聖幾何学の図形を、肌の上に。", price:"¥2,222", url:"https://nikomatoi.base.shop/items/148055521", imgs:["ja_21_metatron_s_cube_0.jpg","ja_21_metatron_s_cube_1.jpg"] },
+  { ja:"ヲシテ文字フトマニ図", en:"Woshite Futomani", cat:"神代文字", blurb:"古代の祈りの文字をまとう。", price:"¥2,222", url:"https://nikomatoi.base.shop/items/147948798", imgs:["ja_22_woshite_futomani_0.jpg","ja_22_woshite_futomani_1.jpg"] },
+  { ja:"とおかみえみため", en:"Tookami Emitame", cat:"神代文字", blurb:"祓いの言の葉を、肌に。", price:"¥2,222", url:"https://nikomatoi.base.shop/items/147948954", imgs:["ja_23_tookami_emitame_0.jpg","ja_23_tookami_emitame_1.jpg"] },
+  { ja:"龍体文字フトマニ図", en:"Ryūtai Futomani", cat:"神代文字", blurb:"龍をイメージした文字の連なりを。", price:"¥2,222", url:"https://nikomatoi.base.shop/items/147949578", imgs:["ja_24_ry_tai_futomani_0.jpg","ja_24_ry_tai_futomani_1.jpg"] },
+  { ja:"シュリヤントラ", en:"Shri Yantra", cat:"神聖幾何学", blurb:"豊かさの象徴とされる図形を。", price:"¥2,222", url:"https://nikomatoi.base.shop/items/147949876", imgs:["ja_25_shri_yantra_0.jpg","ja_25_shri_yantra_1.jpg"] },
+  { ja:"カタカムナウタヒ 五首・六首・七首", en:"Katakamuna Utahi", cat:"神代文字", blurb:"渦巻く古代の響きをまとう。", price:"¥2,222", url:"https://nikomatoi.base.shop/items/148053405", imgs:["ja_26_katakamuna_utahi_0.jpg","ja_26_katakamuna_utahi_1.jpg"] }
+
+];
+
+function matoiCard(b){
+  const labels=["デザイン","着用イメージ"];
+  const slides=b.imgs.map((src,i)=>`<div class="slide"><img src="${src}" alt="${b.ja} ${labels[i]}"></div>`).join("");
+  const dots=b.imgs.map((_,i)=>`<button class="dot ${i===0?'on':''}" data-i="${i}" aria-label="${labels[i]}を表示"></button>`).join("");
+  return `<article class="book-card matoi-card">
+    <div class="slider" data-i="0">
+      <div class="sframe">
+        <div class="slides">${slides}</div>
+        <button class="snav prev" aria-label="前の画像">‹</button>
+        <button class="snav next" aria-label="次の画像">›</button>
+      </div>
+      <div class="dots">${dots}</div>
+    </div>
+    <span class="tag">${b.cat}</span>
+    <h3 class="book-title">${b.ja}</h3>
+    <div class="book-en">${b.en}</div>
+    <p class="book-blurb">${b.blurb}</p>
+    <div class="buy">
+      <div class="matoi-price">${b.price}<small>税込</small></div>
+      <a class="btn btn-base" href="${b.url||MATOI_SHOP}" target="_blank" rel="noopener"><span>BASEで見る</span><span class="arr">↗</span></a>
+    </div>
+  </article>`;
+}
+document.getElementById("matoi-grid").innerHTML = MATOI.map(matoiCard).join("");
+document.getElementById("matoi-shop").href = MATOI_SHOP;
 
 function setSlide(s,i){
   const n=s.querySelectorAll(".slide").length;
